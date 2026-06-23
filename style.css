@@ -1,0 +1,426 @@
+/* ============================================================
+   style.css — Weather App
+   Palette: Navy #1A3C5E | Teal #2E86AB | White #fff
+            Mist #f0f4f8 | Error #c0392b
+   ============================================================ */
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 16px;
+}
+
+/* ── App card ── */
+.app {
+  width: 100%;
+  max-width: 680px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.16);
+  background: #fff;
+}
+
+/* ── Nav bar ── */
+.nav {
+  background: #1A3C5E;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.nav-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.nav-title svg { flex-shrink: 0; }
+
+/* ── Search bar ── */
+.search-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 20px 10px;
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid #1A3C5E;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  min-width: 0;
+}
+
+.btn {
+  padding: 8px 16px;
+  background: #2E86AB;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn:hover { background: #1d6a8a; }
+
+/* ── Search history chips ── */
+.hist {
+  background: #f0f4f8;
+  padding: 10px 20px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hist:empty { display: none; }
+
+.chip {
+  background: #f0f4f8;
+  color: #1A3C5E;
+  border: 1px solid #1A3C5E;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chip:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* ── Hero: current weather card ── */
+.hero {
+  background: #2E86AB;
+  padding: 32px 24px 28px;
+  margin: 10px 20px;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+}
+
+/* Unit toggle button (top-right of hero) */
+.toggle {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle:hover { background: rgba(255, 255, 255, 0.35); }
+
+/* Animated weather icon */
+.icon {
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.icon.anim-sunny  { animation: spin-slow 8s linear infinite; }
+.icon.anim-cloudy { animation: float 3s ease-in-out infinite; }
+.icon.anim-rain   { animation: drip 1.2s ease-in-out infinite; }
+.icon.anim-snow   { animation: drift 2.5s ease-in-out infinite; }
+.icon.anim-storm  { animation: flash 1.5s ease-in-out infinite; }
+.icon.anim-fog    { animation: fade-fog 3s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-7px); }
+}
+@keyframes drip {
+  0%, 100% { transform: translateY(0);   }
+  40%       { transform: translateY(6px); }
+  60%       { transform: translateY(3px); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(0);    }
+  50%       { transform: translateX(7px); }
+}
+@keyframes flash {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.4; }
+}
+@keyframes fade-fog {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1;   }
+}
+
+.city {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.temp {
+  font-size: 58px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.desc {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+
+/* ── Stats row: humidity / wind / UV ── */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid #e8edf2;
+  background: #fff;
+}
+
+.stat {
+  padding: 16px 10px;
+  text-align: center;
+  border-right: 1px solid #e8edf2;
+}
+
+.stat:last-child { border-right: none; }
+
+.label {
+  font-size: 11px;
+  color: #888;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1A3C5E;
+}
+
+/* ── 5-day forecast ── */
+.forecast {
+  background: #fff;
+  padding: 14px 0 6px;
+}
+
+.fc-head {
+  font-size: 11px;
+  font-weight: bold;
+  color: #888;
+  letter-spacing: 0.07em;
+  padding: 0 20px 10px;
+}
+
+.fc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 20px;
+  border-top: 1px solid #f0f4f8;
+}
+
+.fc-day {
+  width: 80px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #1A3C5E;
+}
+
+.fc-icon {
+  font-size: 22px;
+  width: 40px;
+  text-align: center;
+}
+
+.fc-temps {
+  text-align: right;
+  margin-left: 20px;
+}
+
+.fc-hi {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #1A3C5E;
+}
+
+.fc-lo {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ── Loading & error states ── */
+.loading,
+.error {
+  background: #2E86AB;
+  color: #fff;
+  text-align: center;
+  padding: 48px 24px;
+  font-size: 15px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin-slow 0.8s linear infinite;
+}
+
+.error { background: #c0392b; }
+.err-icon { font-size: 30px; }
+
+/* ============================================================
+   Mobile ≤ 480px
+   ============================================================ */
+@media (max-width: 480px) {
+
+  body {
+    padding: 0;
+    background: #1A3C5E;
+    justify-content: flex-start;
+  }
+
+  .app {
+    max-width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  /* Nav stacks into two rows */
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px 12px;
+    gap: 10px;
+  }
+
+  .nav-title { font-size: 15px; }
+
+  .form { width: 100%; }
+
+  .input {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .hist { padding: 10px 16px 10px; }
+
+  /* Hero: inset card with side margins */
+  .hero {
+    margin: 12px 12px 0;
+    border-radius: 12px;
+    padding: 24px 16px 20px;
+    min-height: 160px;
+  }
+
+  .icon  { font-size: 42px; }
+  .city  { font-size: 18px; }
+  .temp  { font-size: 52px; }
+  .desc  { font-size: 13px; }
+
+  /* Stats: white panel below hero */
+  .stats {
+    margin: 0 12px;
+    border-radius: 0 0 10px 10px;
+    border-bottom: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .stat   { padding: 14px 8px; }
+  .label  { font-size: 10px; }
+  .value  { font-size: 15px; }
+
+  /* Forecast: card rows on off-white background */
+  .forecast {
+    background: #f0f4f8;
+    padding: 16px 0 8px;
+  }
+
+  .fc-head {
+    padding: 0 16px 8px;
+    font-size: 11px;
+    color: #666;
+  }
+
+  .fc-row {
+    background: #fff;
+    margin: 0 12px 6px;
+    border-radius: 8px;
+    border-top: none;
+    padding: 10px 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .fc-day  { font-size: 14px; }
+  .fc-icon { font-size: 20px; width: 34px; }
+  .fc-hi   { font-size: 14px; }
+  .fc-lo   { font-size: 12px; }
+
+  /* Loading/error match hero sizing */
+  .loading,
+  .error {
+    margin: 12px 12px 0;
+    border-radius: 12px;
+    padding: 40px 16px;
+    min-height: 160px;
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Nav: title + search -->
+      <nav class="nav">
+        <span class="nav-title">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"
+              fill="#fff"
+            />
+          </svg>
+          Weather App
+        </span>
+      </nav>
+
+      <div class="search-wrap">
+        <form class="form" id="search-form">
+          <input
+            class="input"
+            id="city-input"
+            type="text"
+            placeholder="Search city…"
+            autocomplete="off"
+            aria-label="City name"
+          />
+          <button class="btn" type="submit">Search</button>
+        </form>
+      </div>
+
+      <!-- Recent search chips -->
+      <div id="hist" class="hist" aria-label="Recent searches"></div>
+
+      <!-- Weather output: hero, stats, forecast -->
+      <div id="content">
+        <div class="loading">
+          <div class="spinner"></div>
+          <span>Fetching weather…</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
